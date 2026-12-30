@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="joey@maple 终端横幅：Joey Chen，工具链与效率折腾者">
+  <defs>
+    <radialGradient id="bg" cx="25%" cy="0%" r="130%">
+      <stop offset="0%" stop-color="#0c1f14"/>
+      <stop offset="55%" stop-color="#060e09"/>
+      <stop offset="100%" stop-color="#030604"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9dffc0"/>
+      <stop offset="45%" stop-color="#39ff88"/>
+      <stop offset="78%" stop-color="#58e6ff"/>
+      <stop offset="100%" stop-color="#9dffc0"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dffb0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7dffb0" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#7dffb0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.6"/>
+    </radialGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.4" fill="#000000" opacity="0.28"/>
+    </pattern>
+    <filter id="glow" x="-15%" y="-40%" width="130%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="winClip">
+      <rect x="20" y="20" width="1160" height="420" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    text { font-family: "JetBrains Mono","Cascadia Mono","Fira Code","SFMono-Regular",Consolas,Menlo,"Liberation Mono",monospace; }
+    .zh { font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif; }
+    @keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes appear { to { opacity: 1; } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes scan { from { transform: translateY(20px); } to { transform: translateY(440px); } }
+    @keyframes gr {
+      0%, 86%, 100% { transform: translate(-2px, 1px); opacity: .35; }
+      87% { transform: translate(-7px, 2px); opacity: .7; }
+      88% { transform: translate(4px, -1px); opacity: .55; }
+      89% { transform: translate(-2px, 1px); opacity: .35; }
+      91% { transform: translate(6px, 0); opacity: .6; }
+      92% { transform: translate(-2px, 1px); opacity: .35; }
+    }
+    @keyframes gc {
+      0%, 86%, 100% { transform: translate(2px, -1px); opacity: .35; }
+      87% { transform: translate(6px, -2px); opacity: .7; }
+      88% { transform: translate(-4px, 1px); opacity: .55; }
+      89% { transform: translate(2px, -1px); opacity: .35; }
+      91% { transform: translate(-6px, 0); opacity: .6; }
+      92% { transform: translate(2px, -1px); opacity: .35; }
+    }
+    .tred { fill: #ff3864; animation: gr 6s steps(1) infinite; }
+    .tcyan { fill: #26ffe6; animation: gc 6s steps(1) infinite; }
+    .tmain { fill: url(#titleGrad); filter: url(#glow); }
+    .sys { opacity: 0; animation: appear .5s ease-out .15s forwards; }
+    .l1 { animation: reveal .55s steps(20, end) .35s both; }
+    .l2 { animation: reveal .95s steps(32, end) 1.15s both; }
+    .l3 { animation: reveal .75s steps(25, end) 2.45s both; }
+    .l4 { animation: reveal .75s steps(28, end) 3.5s both; }
+    .l5 { animation: reveal 1.35s steps(58, end) 4.45s both; }
+    .l6 { opacity: 0; animation: appear .25s steps(2, end) 6.15s forwards; }
+    .cursor { animation: blink 1.05s steps(1) 6.2s infinite; }
+    .beam { animation: scan 7s linear .5s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; }
+      .beam { display: none; }
+    }
+  </style>
+  <rect width="1200" height="460" rx="16" fill="url(#bg)"/>
+  <g clip-path="url(#winClip)">
+    <circle cx="54" cy="42" r="5.5" fill="#ff5f57"/>
+    <circle cx="76" cy="42" r="5.5" fill="#febc2e"/>
+    <circle cx="98" cy="42" r="5.5" fill="#28c840"/>
+    <text x="600" y="47" text-anchor="middle" fill="#4f9b73" font-size="13">joey@maple: ~ — README.md</text>
+    <text x="1144" y="47" text-anchor="end" fill="#2f6b4d" font-size="12">80×24</text>
+    <line x1="20" y1="64" x2="1180" y2="64" stroke="#14361f" stroke-width="1"/>
+
+    <g class="sys">
+      <text x="1125" y="96" text-anchor="end" fill="#ffb454" font-size="13" letter-spacing="2.5">// SYSTEM</text>
+      <text x="916" y="120" text-anchor="end" fill="#3f8f63" font-size="14">OS</text>
+      <text x="932" y="120" fill="#b7ffd2" font-size="14">Hyprland · Windows</text>
+      <text x="916" y="141" text-anchor="end" fill="#3f8f63" font-size="14">SHELL</text>
+      <text x="932" y="141" fill="#b7ffd2" font-size="14">niu-bash</text>
+      <text x="916" y="162" text-anchor="end" fill="#3f8f63" font-size="14">EDITOR</text>
+      <text x="932" y="162" fill="#b7ffd2" font-size="14">Neovim · VSCode</text>
+      <text x="916" y="183" text-anchor="end" fill="#3f8f63" font-size="14">STACK</text>
+      <text x="932" y="183" fill="#b7ffd2" font-size="14">Rust · TS · C++ · Lua</text>
+      <text x="916" y="204" text-anchor="end" fill="#3f8f63" font-size="14">FOCUS</text>
+      <text x="932" y="204" fill="#ffb454" font-size="14">DSH plugins · CLI tools</text>
+    </g>
+
+    <text class="tred" x="56" y="162" font-size="88" font-weight="800" letter-spacing="1.5">JOEY CHEN</text>
+    <text class="tcyan" x="56" y="162" font-size="88" font-weight="800" letter-spacing="1.5">JOEY CHEN</text>
+    <text class="tmain" x="56" y="162" font-size="88" font-weight="800" letter-spacing="1.5">JOEY CHEN</text>
+
+    <line x1="56" y1="218" x2="1144" y2="218" stroke="#14361f" stroke-width="1"/>
+
+    <g class="l1">
+      <text x="56" y="248" font-size="17.5"><tspan fill="#39ff88" font-weight="700">joey@maple</tspan><tspan fill="#2f8f5a">:</tspan><tspan fill="#58e6ff">~</tspan><tspan fill="#39ff88" font-weight="700">$</tspan><tspan fill="#d8ffe8"> whoami</tspan></text>
+    </g>
+    <g class="l2">
+      <text x="56" y="274" font-size="17.5"><tspan fill="#ffb454">Joey Chen</tspan><tspan fill="#7fbf9a"> — </tspan><tspan class="zh" fill="#e6fff0">工具链与效率折腾者</tspan></text>
+    </g>
+    <g class="l3">
+      <text x="56" y="310" font-size="17.5"><tspan fill="#39ff88" font-weight="700">joey@maple</tspan><tspan fill="#2f8f5a">:</tspan><tspan fill="#58e6ff">~</tspan><tspan fill="#39ff88" font-weight="700">$</tspan><tspan fill="#d8ffe8"> cat ~/.plan</tspan></text>
+    </g>
+    <g class="l4">
+      <text x="56" y="336" font-size="17.5"><tspan fill="#39ff88">&gt;</tspan><tspan class="zh" fill="#d8ffe8"> 把重复操作变成趁手的工具。</tspan></text>
+    </g>
+    <g class="l5">
+      <text x="56" y="362" font-size="17.5"><tspan fill="#39ff88">&gt;</tspan><tspan class="zh" fill="#d8ffe8"> 最近在写 DSH 插件和 Rust CLI，顺手折腾桌面与编辑器。</tspan></text>
+    </g>
+    <g class="l6">
+      <text x="56" y="400" font-size="17.5"><tspan fill="#39ff88" font-weight="700">joey@maple</tspan><tspan fill="#2f8f5a">:</tspan><tspan fill="#58e6ff">~</tspan><tspan fill="#39ff88" font-weight="700">$</tspan><tspan fill="#d8ffe8"> </tspan><tspan class="cursor" fill="#7dffb0">█</tspan></text>
+    </g>
+
+    <rect class="beam" x="20" y="0" width="1160" height="90" fill="url(#beam)"/>
+    <rect x="20" y="20" width="1160" height="420" fill="url(#scanlines)"/>
+    <rect x="20" y="20" width="1160" height="420" fill="url(#vignette)"/>
+  </g>
+  <rect x="20" y="20" width="1160" height="420" rx="14" fill="none" stroke="#1c4630" stroke-width="1.5"/>
+</svg>
